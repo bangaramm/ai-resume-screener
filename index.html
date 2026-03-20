@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Resume Screener - Professional tool for job seekers and recruiters to analyze resume-job matches.">
+    <title>AI Resume Screener</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="fade-in">
+        <div class="logo bounce">AI Resume Screener</div>
+        <nav>
+            <a href="#hero" class="nav-link">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="auth">
+            <button id="signin-btn" class="btn-outline glow">Sign In</button>
+            <button id="signup-btn" class="btn-primary glow">Sign Up</button>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content slide-in-left">
+            <h1 class="hero-title">Screen Resumes with AI Precision</h1>
+            <p class="hero-subtitle">Get instant, data-driven insights to match resumes to job descriptions. Boost your hiring or job search success.</p>
+            <button id="try-now" class="btn-primary glow">Try It Now</button>
+        </div>
+        <div class="hero-image slide-in-right">
+            <img src="https://via.placeholder.com/400x300?text=AI+Analysis" alt="AI Resume Analysis Illustration" class="hero-img">
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2 class="section-title fade-in">Key Features</h2>
+        <div class="feature-grid">
+            <div class="feature card-hover">
+                <div class="icon bounce">📄</div>
+                <h3>Resume Upload</h3>
+                <p>Upload or paste resumes in text or PDF format for quick analysis.</p>
+            </div>
+            <div class="feature card-hover">
+                <div class="icon bounce">🎯</div>
+                <h3>Job Matching</h3>
+                <p>Compare resumes against job descriptions with AI-powered scoring.</p>
+            </div>
+            <div class="feature card-hover">
+                <div class="icon bounce">📊</div>
+                <h3>Detailed Reports</h3>
+                <p>Receive match scores, keyword insights, and personalized suggestions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title fade-in">About Us</h2>
+        <p class="fade-in">Our AI Resume Screener uses advanced algorithms to help job seekers and recruiters find the perfect match. Trusted by professionals worldwide.</p>
+        <div class="testimonials">
+            <blockquote class="testimonial fade-in">"This tool saved me hours in resume reviews!" - Recruiter Jane</blockquote>
+            <blockquote class="testimonial fade-in">"Got my dream job thanks to the insights!" - Job Seeker Alex</blockquote>
+        </div>
+    </section>
+
+    <section id="screener" class="screener hidden">
+        <h2 class="section-title fade-in">Resume Screener</h2>
+        <form id="resume-form" class="fade-in">
+            <label for="resume-text">Resume Text:</label>
+            <textarea id="resume-text" placeholder="Paste your resume here..." rows="10" required></textarea>
+            <label for="resume-file">Or Upload Resume:</label>
+            <input type="file" id="resume-file" accept=".txt,.pdf">
+            <label for="job-description">Job Description:</label>
+            <textarea id="job-description" placeholder="Paste the job description..." rows="5" required></textarea>
+            <button type="submit" class="btn-primary glow">Analyze</button>
+        </form>
+        <div id="results" class="results hidden fade-in">
+            <h3>Analysis Results</h3>
+            <div class="score">
+                <p>Match Score: <span id="score-value">0%</span></p>
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+            <canvas id="keyword-chart"></canvas>
+            <div class="suggestions">
+                <h4>Suggestions</h4>
+                <p id="suggestion-text"></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title fade-in">Contact Us</h2>
+        <form id="contact-form" class="fade-in">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" rows="4" required></textarea>
+            <button type="submit" class="btn-primary glow">Send</button>
+        </form>
+    </section>
+
+    <footer class="fade-in">
+        <p>&copy; 2025 AI Resume Screener. All rights reserved.</p>
+    </footer>
+
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content slide-in">
+            <span id="close-modal" class="close">&times;</span>
+            <h2 id="modal-title">Sign In</h2>
+            <form id="auth-form">
+                <input type="text" id="auth-username" placeholder="Username" required>
+                <input type="password" id="auth-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary glow" id="auth-submit">Sign In</button>
+            </form>
+            <p id="switch-auth">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
